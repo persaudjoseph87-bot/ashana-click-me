@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ashana ❤️</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background: linear-gradient(135deg,#ff9fcf,#ff70a6);
+  display:flex; justify-content:center; align-items:center; min-height:100vh;
+  overflow:hidden;
+  color:#fff;
+  text-align:center;
+  position:relative;
+}
+
+/* Cards */
+.card {
+  background: rgba(255,255,255,0.25);
+  backdrop-filter:blur(15px);
+  padding:2.5rem;
+  border-radius:30px;
+  width:90%;
+  max-width:520px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+  position:relative;
+  animation:fadeIn 0.8s ease;
+  z-index:1;
+}
+
+h1 { font-weight:700; text-shadow: 2px 2px 5px #ff5f87; }
+p { font-weight:400; color:#fff0f5; text-shadow:1px 1px 3px #ff5f87; line-height:1.6; }
+
+button {
+  border:none;
+  padding:1rem 2rem;
+  font-size:1.2rem;
+  border-radius:40px;
+  cursor:pointer;
+  transition:all 0.3s ease;
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+.primary { background:#fff; color:#ff4f81; box-shadow:0 0 15px #ff9ac1; }
+.primary:hover { transform:scale(1.05); box-shadow:0 0 25px #ffbfd6; }
+.secondary { background:#ff4f81; color:#fff; box-shadow:0 0 15px #ff9ac1; }
+.secondary:hover { transform:scale(1.05); box-shadow:0 0 25px #ffbfd6; }
+.hidden { display:none !important; }
+
+@keyframes fadeIn {from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+
+/* Floating hearts */
+.float-item { position:absolute; font-size:2.5rem; text-shadow: 0 0 8px #fff0f5; }
+
+/* Pulsating button */
+#seeCool,#seeHerBtn { animation: pulseBtn 1.2s infinite; }
+@keyframes pulseBtn {
+  0% { transform: scale(1); box-shadow:0 0 15px #ff9ac1; }
+  50% { transform: scale(1.1); box-shadow:0 0 30px #ffbfd6; }
+  100% { transform: scale(1); box-shadow:0 0 15px #ff9ac1; }
+}
+
+/* CoolPage text styles */
+#coolPage p { font-size:2rem; margin-bottom:1rem; }
+#coolPage h1 { font-size:1.5rem; }
+
+/* Modal */
+.modal-bg {
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,0.5);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:100;
+}
+.modal {
+  background:#fff;
+  color:#ff4f81;
+  padding:2rem;
+  border-radius:20px;
+  text-align:center;
+  max-width:300px;
+  width:85%;
+  box-shadow:0 15px 30px rgba(0,0,0,0.3);
+  font-family:'Poppins', sans-serif;
+}
+
+/* Image Page */
+#imagePage img {
+  max-width:80%;
+  border-radius:20px;
+  box-shadow:0 0 25px #ffbfd6;
+  margin-top:1rem;
+}
+#imageCaption {
+  font-size:2rem;
+  margin-top:1rem;
+  color:#fff;
+  text-shadow: 2px 2px 5px #ff5f87;
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="card" id="page1">
+  <h1>Hi Ashana ❤️</h1>
+  <p>Can I ask you a question?</p>
+  <div class="buttons">
+    <button class="primary" onclick="goToPage(3)">Yes</button>
+    <button class="secondary" onclick="goToPage(2)">No</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card hidden" id="page2">
+  <h1>Pretty please? 🥺</h1>
+  <p>I promise it is a good one.</p>
+  <div class="buttons">
+    <button class="primary" onclick="goToPage(3)">Yes</button>
+    <button class="primary" onclick="goToPage(3)">Yes</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="card hidden" id="page3">
+  <h1>Are you super sure? 😌</h1>
+  <p>There is no turning back after this.</p>
+  <div class="buttons">
+    <button class="primary" onclick="goToPage(4)">Yes</button>
+    <button class="secondary" onclick="showModal()">No</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="card hidden" id="page4">
+  <h1>I know I have to work and might not see you that day...</h1>
+  <p>But will you still be my Valentine? 💕</p>
+  <div class="buttons">
+    <button id="yesGrow" class="primary">Yes 💖</button>
+    <button id="noGrow" class="secondary">No 🙈</button>
+  </div>
+</div>
+
+<!-- COOL PAGE -->
+<div class="card hidden" id="coolPage">
+  <p>I'm so happy you said yes, it already makes everything special 💖 You’re amazing 🥰</p>
+  <h1>Anyways… wanna see something cool? <br><small>(No, it's not a picture of me 😅)</small></h1>
+  <button id="seeCool" class="primary">Yes!</button>
+</div>
+
+<!-- IMAGE PAGE -->
+<div class="card hidden" id="imagePage">
+  <h1>Look at this pretty girl 💖💖💖</h1>
+  <img src="ashana.png" alt="Pretty Girl">
+  <div id="imageCaption">Isn’t she beautiful? 😍</div>
+</div>
+
+<!-- MODAL -->
+<div id="modalBg" class="modal-bg hidden">
+  <div class="modal">
+    <p id="modalText"></p>
+    <button class="primary" onclick="closeModal()">Okay 💕</button>
+  </div>
+</div>
+
+<script>
+// Pages navigation
+const pages = {
+  1:document.getElementById('page1'),
+  2:document.getElementById('page2'),
+  3:document.getElementById('page3'),
+  4:document.getElementById('page4'),
+  cool:document.getElementById('coolPage'),
+  image:document.getElementById('imagePage')
+};
+function goToPage(num){ Object.values(pages).forEach(p=>p.classList.add('hidden')); pages[num].classList.remove('hidden'); }
+
+// Modal popup for "No" buttons
+const modalBg = document.getElementById('modalBg');
+const modalText = document.getElementById('modalText');
+let modalIndex = 0;
+const cuteMessages = [
+  "Miss, say yes 🥺",
+  "I promise it is worth it 💕",
+  "Just one little yes 😌",
+  "Umm what if i buy you Mezzes? 💖",
+  "You know you want to 😘"
+];
+
+function showModal() {
+  modalText.textContent = cuteMessages[modalIndex % cuteMessages.length];
+  modalIndex++;
+  modalBg.classList.remove('hidden');
+}
+function closeModal() { modalBg.classList.add('hidden'); }
+modalBg.addEventListener('click', (e) => { if(e.target === modalBg) closeModal(); });
+
+// Page 4 Yes/No button behavior
+const yesGrow = document.getElementById('yesGrow');
+const noGrow = document.getElementById('noGrow');
+let scale = 1;
+yesGrow.addEventListener('click',()=>{ pages[4].classList.add('hidden'); pages.cool.classList.remove('hidden'); });
+noGrow.addEventListener('click',()=>{
+  scale+=0.3; yesGrow.style.transform=`scale(${scale})`;
+  noGrow.style.position='absolute';
+  noGrow.style.left=Math.random()*200+'px';
+  noGrow.style.top=Math.random()*100+'px';
+  if(scale>3) noGrow.style.display='none';
+});
+
+// Cool Page Yes button -> Image Page
+const seeCool = document.getElementById('seeCool');
+seeCool.addEventListener('click',()=>{
+  pages.cool.classList.add('hidden');
+  pages.image.classList.remove('hidden');
+  swirlHeartsAroundImage();
+});
+
+// Floating hearts background
+function generateBackgroundHearts() {
+  for(let i=0;i<30;i++){
+    const heart = document.createElement('div');
+    heart.textContent='❤️';
+    heart.style.position='absolute';
+    heart.style.left=Math.random()*100+'%';
+    heart.style.top=Math.random()*100+'%';
+    heart.style.fontSize=10+Math.random()*20+'px';
+    heart.style.opacity=0.1 + Math.random()*0.3;
+    heart.style.pointerEvents='none';
+    document.body.appendChild(heart);
+  }
+}
+generateBackgroundHearts();
+
+// Swirling hearts around the image
+function swirlHeartsAroundImage() {
+  const img = document.querySelector("#imagePage img");
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.textContent = '💖';
+    heart.className = 'float-item';
+    heart.style.fontSize = 12 + Math.random()*15 + 'px';
+    heart.style.position = 'absolute';
+    heart.style.pointerEvents = 'none';
+    
+    const rect = img.getBoundingClientRect();
+    heart.style.left = rect.left + rect.width/2 + (Math.random()*40-20) + 'px';
+    heart.style.top = rect.top + rect.height/2 + (Math.random()*20-10) + 'px';
+    
+    heart.style.animation = `swirlHeartImg ${2 + Math.random()*2}s ease forwards`;
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }, 300);
+}
+
+const style = document.createElement('style');
+style.innerHTML = `
+@keyframes swirlHeartImg {
+  0% { transform: translate(0,0) rotate(0deg); opacity:1; }
+  50% { transform: translate(30px,-80px) rotate(180deg); opacity:0.8; }
+  100% { transform: translate(-30px,-160px) rotate(360deg); opacity:0; }
+}`;
+document.head.appendChild(style);
+
+</script>
+
+</body>
+</html>
+
+
